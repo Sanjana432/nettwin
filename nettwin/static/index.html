@@ -10,14 +10,14 @@
 </head>
 <body>
   <header class="mast">
-    <a class="mark" href="/">NetTwin<span>↗</span></a>
-    <span>IPv4 NETWORK CHANGE LAB</span>
+    <a class="mark" href="/">NetTwin</a>
+    <span>IPv4 change simulation</span>
   </header>
   <main>
     <section class="intro">
       <div>
-        <h1>Before the switch.</h1>
-        <p>Model a routing change and see which traffic still gets through.</p>
+        <h1>Routing change review</h1>
+        <p>Check how a proposed routing change affects reachability, path costs and traffic policies.</p>
       </div>
       <div class="controls">
         <label for="scenario">Change scenario</label>
@@ -31,7 +31,8 @@
       </div>
     </section>
     <p id="message" class="message" role="status">Loading topology…</p>
-    <div id="results" hidden>
+    <div id="results" aria-busy="false" hidden>
+      <div class="results-head"><h2>Comparison results</h2><button id="download" type="button" disabled>Export report</button></div>
       <section class="workbench">
         <div class="diagram">
           <div class="diagram-head">
@@ -62,7 +63,7 @@
       <summary>Compare your own snapshots</summary>
       <label for="input">JSON with baseline, candidate, and policies</label>
       <textarea id="input" rows="12" spellcheck="false"></textarea>
-      <div class="actions"><button id="run" type="button">Compare snapshots</button><button id="download" type="button" disabled>Download report</button></div>
+      <div class="actions"><button id="run" type="button">Compare snapshots</button></div>
     </details>
   </main>
 </body>

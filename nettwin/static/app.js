@@ -25,7 +25,7 @@ async function json(url, options) {
   return body;
 }
 
-async function update(loadScenario) {
+async function update(loadScenario, applyDraft = false) {
   const token = ++pending;
   const showError = error => {
     message.textContent = error.message;
@@ -33,8 +33,14 @@ async function update(loadScenario) {
   };
   message.textContent = "Comparing snapshots…";
   message.dataset.error = "false";
+  const results = byId("results");
+  results.setAttribute("aria-busy", "true");
+  drill.disabled = true;
+  byId("run").disabled = true;
+  byId("download").disabled = true;
   try {
-    const next = loadScenario ? await json("/api/scenarios/" + scenario.value) : JSON.parse(input.value);
+    const next = applyDraft ? JSON.parse(input.value)
+      : loadScenario || !config ? await json("/api/scenarios/" + scenario.value) : config;
     const result = await json("/api/compare", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
@@ -48,18 +54,24 @@ async function update(loadScenario) {
       selected = Math.max(0, result.policies.findIndex(row => row.outcome !== "unchanged"));
     }
     byId("results").hidden = false;
-    byId("download").disabled = false;
     message.textContent = "Compared " + result.policies.length + " traffic policies.";
     render();
   } catch (error) {
     if (token === pending) showError(error);
+  } finally {
+    if (token === pending) {
+      drill.disabled = false;
+      byId("run").disabled = false;
+      byId("download").disabled = !report;
+      results.setAttribute("aria-busy", "false");
+    }
   }
 }
 
 function render() {
   const failures = report.policies.filter(row => !row.after.pass).length;
   const verdict = byId("verdict");
-  verdict.textContent = failures ? failures + " failing" : "All policies pass";
+  verdict.textContent = failures ? failures + (failures === 1 ? " policy failed" : " policies failed") : "All policies pass";
   verdict.dataset.failed = Boolean(failures);
   const policies = byId("policies");
   const focusedIndex = Array.from(policies.children).indexOf(document.activeElement);
@@ -178,7 +190,7 @@ for (const id of ["before", "after"]) {
 }
 scenario.addEventListener("change", () => update(true));
 drill.addEventListener("change", () => update(false));
-byId("run").addEventListener("click", () => update(false));
+byId("run").addEventListener("click", () => update(false, true));
 byId("download").addEventListener("click", () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], {type: "application/json"}));
   const link = document.createElement("a");

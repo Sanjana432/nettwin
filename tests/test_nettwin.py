@@ -63,7 +63,7 @@ class NetTwinTests(unittest.TestCase):
 
     def test_api_serves_workshop_and_rejects_invalid_snapshots(self):
         with TestClient(app) as client:
-            self.assertIn("Before the switch.", client.get("/").text)
+            self.assertIn("Routing change review", client.get("/").text)
             self.assertEqual(client.get("/static/app.js").status_code, 200)
             config = client.get("/api/scenarios/cost").json()
             self.assertTrue(client.post("/api/compare", json=config).json()["passed"])

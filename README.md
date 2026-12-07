@@ -24,7 +24,7 @@ python -m nettwin check topology.json --drill
 python -m unittest discover -s tests -v
 ```
 
-`demo` and `check` print JSON and return exit code 1 if any steady-state candidate policy fails. The outage drill reports violations introduced by each link failure. The dashboard can also export the report.
+`demo` and `check` print JSON and return exit code 1 if any steady-state candidate policy fails. The outage drill reports violations introduced by each link failure. Use **Export report** above the topology to download the comparison as JSON.
 
 ## Forwarding model
 
