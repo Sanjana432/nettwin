@@ -33,3 +33,5 @@ python -m unittest discover -s tests -v
 3. Compare reachability, cost, isolation, and waypoint policies across snapshots. Recompute forwarding for each single-link failure when requested.
 
 The model uses static IPv4 advertisements and converged link-state routing over symmetric links. It does not model BGP, ACLs, routing convergence, or vendor configurations. The web API accepts up to 16 routers, 40 links and 24 policies per comparison.
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
